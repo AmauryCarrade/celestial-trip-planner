@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "celestial-trip-planner"
+version = "0.1.0"
+description = ""
+authors = ["Amaury Carrade <amaury@carrade.eu>"]
+readme = "README.md"
+packages = [{include = "celestial_trip_planner"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+kosmorrolib = "^1.0.12"
+tzfpy = "^1.0.0"
+pytz = "^2025.2"
+
+[tool.poetry.group.display]
+optional = true
+
+[tool.poetry.group.display.dependencies]
+rich = "^14.0.0"
+
+[tool.poetry.extras]
+tzfpy = ["tzdata"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
