@@ -32,7 +32,9 @@ class Period(NamedTuple):
 
     @property
     def end_date(self):
-        return self.end if type(self.end) is date else self.end.date()
+        return (
+            self.end if self.end is None or type(self.end) is date else self.end.date()
+        )
 
     def get_days(self) -> list[date]:
         """
